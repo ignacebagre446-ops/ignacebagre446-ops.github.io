@@ -26,19 +26,19 @@ YOUTUBE = "https://www.youtube.com/@IgnaceBAGRE-bg"
 GITHUB = "https://github.com/ignacebagre446-ops"
 
 PAGES = ["index", "about", "projects", "tiogo", "massili", "deep-learning",
-         "skills", "methods", "resources", "contact"]
+         "skills", "methods", "resources", "services", "contact"]
 
 # which nav item is highlighted for each page
 NAV_OF = {"index": "index", "about": "about", "projects": "projects", "tiogo": "projects",
           "massili": "projects", "deep-learning": "projects", "skills": "skills",
-          "methods": "skills", "resources": "resources", "contact": "contact"}
+          "methods": "skills", "resources": "resources", "services": "services", "contact": "contact"}
 
 UI = {
     "en": {
         "lang": "en", "locale": "en_US", "og": "og-cover.jpg", "other": "fr", "switch": "FR", "switch_title": "Lire en français",
         "skip": "Skip to content",
         "nav": [("index", "Home"), ("about", "About"), ("projects", "Projects"),
-                ("skills", "Skills"), ("resources", "Resources"), ("contact", "Contact")],
+                ("skills", "Skills"), ("resources", "Resources"), ("services", "Services"), ("contact", "Contact")],
         "banner": "Open to internships, full-time roles, PhD positions and consulting — worldwide, remote or on-site.",
         "banner_cta": "Get in touch",
         "footer_l": "© 2026 Ignace BAGRE",
@@ -51,7 +51,7 @@ UI = {
         "lang": "fr", "locale": "fr_FR", "og": "og-cover-fr.jpg", "other": "en", "switch": "EN", "switch_title": "Read in English",
         "skip": "Aller au contenu",
         "nav": [("index", "Accueil"), ("about", "À propos"), ("projects", "Projets"),
-                ("skills", "Compétences"), ("resources", "Ressources"), ("contact", "Contact")],
+                ("skills", "Compétences"), ("resources", "Ressources"), ("services", "Services"), ("contact", "Contact")],
         "banner": "Disponible pour un stage, un emploi, un doctorat ou des missions de conseil — partout dans le monde, à distance ou sur site.",
         "banner_cta": "Me contacter",
         "footer_l": "© 2026 Ignace BAGRE",
