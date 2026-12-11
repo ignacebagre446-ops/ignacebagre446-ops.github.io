@@ -1,0 +1,112 @@
+---
+title: Tiogo classified forest — Deforestation monitoring with Sentinel-2 | Ignace BAGRE
+description: Supervised KNN classification of Sentinel-2 images (2017 and 2025) shows a 47.5 % loss of woody cover in the Tiogo classified forest, Burkina Faso. Method, validation and limits.
+coord: 12°13′–12°24′ N · 2°42′–2°52′ W — Sanguié Province, Burkina Faso
+---
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag done"><span class="dot"></span>Completed</span>
+    <div class="eyebrow">Classified forest · Remote sensing</div>
+    <h1>Monitoring deforestation in the Tiogo classified forest</h1>
+    <p class="lede">Supervised KNN classification of dry-season Sentinel-2 images (2017 and 2025), assessed with a confusion matrix and Cohen’s Kappa on independent validation points.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">−47.5 %</div><div class="label">Woody cover lost, 2017–2025</div></div>
+      <div class="stat-box"><div class="num">−7.85 %/yr</div><div class="label">Deforestation rate (FAO method)</div></div>
+      <div class="stat-box"><div class="num">30,669 ha</div><div class="label">Area of the classified forest</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>At a glance</h2>
+    <dl class="glance">
+      <dt>Question</dt><dd>How much woody cover has the Tiogo classified forest lost between 2017 and 2025?</dd>
+      <dt>Data</dt><dd>Sentinel-2 L2A (surface reflectance), 19 Feb 2017 and 12 Feb 2025, dry season, almost cloud-free. Resampled to 10 m.</dd>
+      <dt>Method</dt><dd>Supervised K-nearest-neighbours classification, five classes, about 250 training polygons per date.</dd>
+      <dt>Validation</dt><dd>142 (2017) and 144 (2025) independent points; overall accuracy 70.4 % and 73.2 %, Kappa 0.617 and 0.664.</dd>
+      <dt>Tools</dt><dd>SNAP, Python (rasterio, scikit-learn).</dd>
+    </dl>
+    <div class="legend" style="margin-top:18px">
+      <span class="chip eau"><i></i>Water</span><span class="chip foret"><i></i>Gallery forest</span><span class="chip savane-a"><i></i>Wooded savanna</span><span class="chip savane-b"><i></i>Shrub savanna</span><span class="chip sol"><i></i>Bare soil</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Context</div>
+    <h2>A protected forest under growing pressure</h2>
+    <p>The Tiogo classified forest, in Sanguié Province, is one of the main classified forests of central-western Burkina Faso. Despite its legal protection it is affected by agricultural clearing, wood extraction and, since the 2010s, the rapid growth of artisanal gold mining.</p>
+    <p>Earlier studies (Coulibaly, 2018; Kaboré, 2020) documented a loss of 47 to 49 % of the wooded savanna between 1990 and 2019, but none covered the recent 2017–2025 period, when pressure has intensified. This project fills that gap.</p>
+    <figure><img src="/img/zone_etude_tiogo.jpg" alt="Location map of the Tiogo classified forest"><figcaption>Map 1 — Location of the study area</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Method</div>
+    <h2>From satellite image to validated map</h2>
+    <p>Two Sentinel-2 images (Level-2A) were taken in the dry season to limit phenological bias: 19 February 2017 and 12 February 2025.</p>
+    <div class="steps">
+      <div class="step"><div class="idx">01</div><div><h4>Pre-processing (SNAP)</h4><p>Resampling to 10 m, clipping to the study area with a shapefile, cloud masking with the SCL band.</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h4>Spectral indices</h4><p>NDVI (vegetation), NDWI (open water) and BSI (bare soil), stacked with bands B2, B3, B4, B8 and B11.</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h4>Supervised KNN classification</h4><p>Five classes: gallery forest, wooded savanna, shrub savanna, bare soil, water. About 250 training polygons per date.</p></div></div>
+      <div class="step"><div class="idx">04</div><div><h4>Independent validation</h4><p>142 (2017) and 144 (2025) validation points; confusion matrix and Kappa computed with scikit-learn.</p></div></div>
+      <div class="step"><div class="idx">05</div><div><h4>Change analysis</h4><p>Pixel-by-pixel comparison (rasterio), transition matrix and annual deforestation rate (FAO formula).</p></div></div>
+    </div>
+    <figure><img src="/img/methodologie.jpg" alt="Full processing chain from raw satellite image to final map"><figcaption>Figure 1 — Processing chain, from raw image to final map</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Results</div>
+    <h2>Classification accuracy</h2>
+    <p>The 2017 classification reaches an overall accuracy of 70.4 % (Kappa 0.617) and the 2025 one 73.2 % (Kappa 0.664), which is “substantial” agreement on the Landis and Koch scale. The main confusion is between wooded and shrub savanna, which are spectrally close in the dry season.</p>
+    <div class="figs">
+      <figure><img src="/img/matrice_conf_2017.png" alt="Confusion matrix of the 2017 classification"><figcaption>Figure 2 — Confusion matrix, 2017 (142 points)</figcaption></figure>
+      <figure><img src="/img/matrice_conf_2025.png" alt="Confusion matrix of the 2025 classification"><figcaption>Figure 3 — Confusion matrix, 2025 (144 points)</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:40px">Land cover, 2017 vs 2025</h2>
+    <p>In 2017 wooded savanna dominated with 67.2 % of the area. By 2025 it covers only 32.4 % and has been overtaken by shrub savanna (35.7 %), which points to progressive degradation rather than abrupt clearing.</p>
+    <div class="timeline">
+      <div class="item"><span class="year">2017</span><h3>67.2 % wooded savanna</h3><p>Reference Sentinel-2 image, initial KNN classification.</p></div>
+      <div class="item"><span class="year">2017 → 2025</span><h3>−47.5 % woody cover</h3><p>Progressive degradation: the canopy thins before the land is converted.</p></div>
+      <div class="item"><span class="year">2025</span><h3>32.4 % wooded savanna</h3><p>Shrub savanna has become dominant (35.7 %).</p></div>
+    </div>
+    <div class="figs">
+      <figure><img src="/img/ocs_2017.jpg" alt="Land-cover map of the Tiogo classified forest in 2017"><figcaption>Map 2 — Land cover, 2017</figcaption></figure>
+      <figure><img src="/img/ocs_2025.jpg" alt="Land-cover map of the Tiogo classified forest in 2025"><figcaption>Map 3 — Land cover, 2025</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:40px">Dynamics of deforestation</h2>
+    <p>Only 8,509 ha of wooded savanna (39.8 % of its initial area) kept its class between 2017 and 2025. Most of the rest degraded to shrub savanna (8,445 ha) or bare soil (3,610 ha), a gradual thinning of the canopy before full conversion.</p>
+    <figure><img src="/img/heatmap_transition.png" alt="Transition matrix 2017 to 2025, in hectares"><figcaption>Figure 4 — Transition matrix 2017 → 2025 (hectares)</figcaption></figure>
+    <figure><img src="/img/evolution_superficies.png" alt="Change in area by land-cover class, Tiogo 2017–2025"><figcaption>Figure 5 — Area by class, 2017–2025</figcaption></figure>
+    <div class="callout"><p>The rate of −7.85 %/yr is far above the trends of earlier decades (under 2 %/yr between 1990 and 2019). This suggests a recent acceleration of deforestation, probably linked to agricultural expansion and the growth of artisanal gold mining since 2012. That link is an interpretation, not something this classification measures directly.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Limits</h2>
+    <ul class="plain">
+      <li>Overall accuracy is 70–73 %, and the main confusion is between wooded and shrub savanna, the two classes behind the woody-cover figure. The −47.5 % should be read with that uncertainty in mind.</li>
+      <li>Two dates only: the study shows the change between 2017 and 2025, not its timing.</li>
+      <li>The causes (agriculture, wood extraction, gold mining) are not mapped here.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <span class="status-tag"><span class="dot"></span>In progress</span>
+    <div class="eyebrow">Next step</div>
+    <h2>Comparing KNN with deep learning</h2>
+    <p>A CNN has already been trained on EuroSAT (94.8 % test accuracy) as a base for transfer learning. The next step is to adapt it with a U-Net to the 8 channels used here (Sentinel-2 bands plus spectral indices) and evaluate it on the same validation points as the KNN classification, for a direct comparison of the two approaches.</p>
+    <a class="btn ghost" href="/deep-learning.html">See the deep-learning work →</a>
+    <a class="btn ghost" href="/projects.html">← All projects</a>
+  </div>
+</section>

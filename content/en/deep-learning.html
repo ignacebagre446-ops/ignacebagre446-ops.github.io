@@ -1,0 +1,75 @@
+---
+title: Deep learning for satellite land-cover classification | Ignace BAGRE
+description: A CNN trained on EuroSAT (94.8 % test accuracy) and a U-Net under development, to be compared with SVM and KNN land-cover classifications of West African sites.
+coord: Deep learning · Computer vision applied to Earth observation
+---
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag"><span class="dot"></span>In progress</span>
+    <div class="eyebrow">Applied computer vision</div>
+    <h1>Deep learning for satellite land-cover classification</h1>
+    <p class="lede">Beyond the classical machine-learning methods (SVM, KNN) used in my projects, I am exploring convolutional neural networks for land-cover mapping. The goal is a rigorous comparison, not a replacement.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">94.8 %</div><div class="label">Test accuracy — CNN on EuroSAT</div></div>
+      <div class="stat-box"><div class="num">8 channels</div><div class="label">Sentinel-2 bands plus spectral indices</div></div>
+      <div class="stat-box"><div class="num">U-Net</div><div class="label">Semantic segmentation, in development</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Approach</div>
+    <h2>Why deep learning, and why compare</h2>
+    <p>My land-cover projects (Massili, Tiogo) rely on classical classifiers, SVM and KNN, trained on a limited number of regions of interest. These methods are robust and interpretable, but they remain sensitive to spectral confusion between similar classes (for example traditional buildings and bare soil, or wooded and shrub savanna).</p>
+    <p>The aim of the deep-learning strand is to test those methods, not replace them: train a model by transfer learning, adapt it to the same study areas and the same validation set, then compare overall accuracy and Kappa objectively between the two approaches.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Step 1 — Base model</div>
+    <h2>CNN trained on EuroSAT</h2>
+    <p>A convolutional neural network was trained on EuroSAT, a reference dataset for Sentinel-2 scene classification (10 land-cover classes, 27,000 images). It is the starting point for transfer learning to my own study areas.</p>
+    <div class="steps">
+      <div class="step"><div class="idx">01</div><div><h4>Dataset</h4><p>EuroSAT: Sentinel-2 imagery, 10 land-cover classes, split into training, validation and test sets.</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h4>Architecture</h4><p>Convolutional neural network (CNN) implemented in PyTorch.</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h4>Result</h4><p>94.8 % accuracy on the test set, a validated base for the transfer step to field data.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Step 2 — In development</div>
+    <h2>Transfer to a U-Net with 8 channels</h2>
+    <p>The next step is to adapt the base model to a U-Net architecture, which performs pixel-by-pixel semantic segmentation instead of whole-scene classification. This is needed to produce a land-cover map comparable with the existing SVM and KNN classifications.</p>
+    <div class="callout"><p>The model will be retrained on 8 channels (Sentinel-2 bands B2, B3, B4, B8, B11 plus the NDVI, NDWI and BSI indices) and evaluated on the same independent validation points as the KNN classification of the Tiogo project, for a direct comparison in overall accuracy and Kappa.</p></div>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Linked project</th><th>Classical method</th><th>Deep-learning status</th></tr></thead>
+      <tbody>
+      <tr><td>Tiogo classified forest</td><td class="n">KNN (73.2 %, Kappa 0.664)</td><td class="n">U-Net in progress</td></tr>
+      <tr><td>Massili</td><td class="n">SVM (Kappa ≥ 0.90)</td><td class="n">to be planned</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="eyebrow">Tools</div>
+    <h2>Technical stack</h2>
+    <div class="skills-grid">
+      <div class="skill"><h3>PyTorch</h3><p>Building and training the CNN and U-Net models</p></div>
+      <div class="skill"><h3>rasterio</h3><p>Reading and preparing multi-band rasters</p></div>
+      <div class="skill"><h3>scikit-learn</h3><p>Confusion matrices, Kappa, model comparison</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>What comes next</h2>
+    <p>Results of the U-Net transfer and the quantified comparison with the classical classifications will be published on this page and on the <a href="/resources.html">Resources</a> page as they are validated.</p>
+    <a class="btn ghost" href="/tiogo.html">See the Tiogo project →</a>
+  </div>
+</section>

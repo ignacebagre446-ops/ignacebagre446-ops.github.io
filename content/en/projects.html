@@ -1,0 +1,77 @@
+---
+title: Projects — Ignace BAGRE | Remote sensing, GIS and spatial databases
+description: Case studies in land-cover change, urban pressure and deforestation in Burkina Faso, deep learning for satellite imagery, and spatial database projects.
+coord: Three territories, three readings of change
+---
+<section class="page-head">
+  <div class="wrap narrow">
+    <div class="eyebrow">Applied research</div>
+    <h1>Projects</h1>
+    <p class="lede">Each case study applies remote sensing and GIS to a concrete environmental question in West Africa, with the data, method, validation and limits stated.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap stack">
+    <a class="card project-row" href="/tiogo.html">
+      <div>
+        <span class="tag">Land cover · Sentinel-2</span>
+        <h3>Tiogo classified forest — deforestation monitoring</h3>
+        <p>Supervised KNN classification of dry-season Sentinel-2 images (2017 and 2025). Annual deforestation rate of −7.85 %, assessed with a confusion matrix and Kappa on independent validation points.</p>
+        <span class="place">Sanguié Province · 30,669 ha</span>
+      </div>
+      <div class="stat">−47.5 %</div>
+    </a>
+    <a class="card project-row" href="/massili.html">
+      <div>
+        <span class="tag">Land cover · Landsat · MSc thesis</span>
+        <h3>Massili — spatio-temporal land-cover dynamics</h3>
+        <p>SVM classification of Landsat 2000, 2015 and 2025, rates of change (Puyravaud formula), Spearman correlations and a 1 km² cell-level Urban Pressure Index.</p>
+        <span class="place">Massili sub-basin · Burkina Faso</span>
+      </div>
+      <div class="stat">31.0 % built-up</div>
+    </a>
+    <a class="card project-row" href="/deep-learning.html">
+      <div>
+        <span class="tag">Deep learning · In progress</span>
+        <h3>CNN and U-Net for satellite land-cover classification</h3>
+        <p>A CNN trained on EuroSAT (94.8 % test accuracy) is being adapted to an 8-channel U-Net so that it can be compared with the classical classifiers on the same validation points.</p>
+        <span class="place">PyTorch · rasterio · scikit-learn</span>
+      </div>
+      <div class="stat">94.8 %</div>
+    </a>
+    <div class="card project-row soon">
+      <div>
+        <span class="tag">Water resources · In progress</span>
+        <h3>Loumbila reservoir — water-quality monitoring</h3>
+        <p>A monitoring system combining remote sensing, climate data (NASA POWER) and field records (DGRE, 2012–2025) to estimate and follow water quality. Turbidity in the record rises from 7.4 to 458 NTU over 13 years. Case study page to come.</p>
+        <span class="place">Loumbila dam · Plateau Central</span>
+      </div>
+      <div class="stat">7.4 → 458 NTU</div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><h2>Spatial databases and back ends</h2></div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">PostgreSQL · FastAPI</span>
+        <h3>Cabinet BAGRE — case-management application for a law firm</h3>
+        <p>Relational schema of 12 tables (cases, clients, hearings, deadlines, billing), a secured FastAPI back end with session authentication and bcrypt-hashed passwords, and a custom web interface. Deployed to production on Render with a managed Neon PostgreSQL database.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Merise · PostgreSQL</span>
+        <h3>Bon Samaritain — food-business database</h3>
+        <p>Full Merise modelling (conceptual, logical and physical models, business rules, data dictionary, SQL schema) and PostgreSQL triggers that update stock automatically on purchases and sales.</p>
+      </div>
+      <div class="card">
+        <span class="tag">PostGIS</span>
+        <h3>Surveyor’s office — geospatial database schema</h3>
+        <p>PostgreSQL/PostGIS schema for cadastral parcels and topographic surveys, with geometry columns and GiST spatial indexes.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:.88rem">Source code for these three projects is in private repositories; I can share it on request.</p>
+  </div>
+</section>

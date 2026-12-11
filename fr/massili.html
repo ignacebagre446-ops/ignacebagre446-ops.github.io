@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massili — 25 ans d&#x27;expansion urbaine par Landsat | Ignace BAGRE</title>
+<meta name="description" content="Classification SVM de Landsat 2000, 2015 et 2025, taux de Puyravaud et Indice de Pression Urbaine sur le sous-bassin du Massili près de Ouagadougou, Burkina Faso (mémoire de master).">
+<link rel="canonical" href="https://ignacebagre.me/fr/massili.html">
+<link rel="alternate" hreflang="en" href="https://ignacebagre.me/massili.html">
+<link rel="alternate" hreflang="fr" href="https://ignacebagre.me/fr/massili.html">
+<link rel="alternate" hreflang="x-default" href="https://ignacebagre.me/massili.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ignace BAGRE">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Massili — 25 ans d&#x27;expansion urbaine par Landsat | Ignace BAGRE">
+<meta property="og:description" content="Classification SVM de Landsat 2000, 2015 et 2025, taux de Puyravaud et Indice de Pression Urbaine sur le sous-bassin du Massili près de Ouagadougou, Burkina Faso (mémoire de master).">
+<meta property="og:url" content="https://ignacebagre.me/fr/massili.html">
+<meta property="og:image" content="https://ignacebagre.me/img/og-cover-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f2e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="/fr/">IGNACE BAGRE</a>
+    <div class="nav-right">
+      <nav class="primary" aria-label="Main"><a href="/fr/">Accueil</a><a href="/fr/about.html">À propos</a><a href="/fr/projects.html" aria-current="page">Projets</a><a href="/fr/skills.html">Compétences</a><a href="/fr/resources.html">Ressources</a><a href="/fr/contact.html">Contact</a></nav>
+      <a class="lang" href="/massili.html" hreflang="en" lang="en" title="Read in English">EN</a>
+    </div>
+  </div>
+  <div class="wrap coord">11°45′–12°45′ N · 1°15′–2°15′ O — Plateau Central, Burkina Faso</div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag done"><span class="dot"></span>Mémoire de master · AFRIGIST · 2026</span>
+    <div class="eyebrow">Occupation du sol · Croissance urbaine</div>
+    <h1>Massili — dynamiques spatio-temporelles de l'occupation du sol</h1>
+    <p class="lede">Classification SVM d'images Landsat multi-dates (2000, 2015, 2025), détection de changements et Indice de Pression Urbaine sur le sous-bassin du Massili, Plateau Central du Burkina Faso, sous l'influence directe de Ouagadougou.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">31,0 %</div><div class="label">Zones bâties en 2025 (14,6 % en 2000)</div></div>
+      <div class="stat-box"><div class="num">+3,98 %/an</div><div class="label">Croissance urbaine 2015–2025 (Puyravaud)</div></div>
+      <div class="stat-box"><div class="num">≥ 0,90</div><div class="label">Kappa sur les 3 dates (SVM)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>En bref</h2>
+    <dl class="glance">
+      <dt>Question</dt><dd>À quelle vitesse le bâti progresse-t-il autour de Ouagadougou, et quelles terres consomme-t-il ?</dd>
+      <dt>Données</dt><dd>Landsat Collection 2 Level-2, saison sèche, path/row 195/051, 30 m : 21 mars 2000 (Landsat 7 ETM+), 7 mars 2015 (Landsat 8 OLI), 19 mars 2025 (Landsat 9 OLI).</dd>
+      <dt>Méthode</dt><dd>SVM (noyau RBF), cinq classes, détection de changements post-classification, taux de Puyravaud, Indice de Pression Urbaine sur grille de 1 km², corrélations de Spearman.</dd>
+      <dt>Validation</dt><dd>30 % des ROI réservés ; précision globale 92,7–95,0 %, Kappa 0,903–0,937.</dd>
+      <dt>Outils</dt><dd>ENVI Classic 5.3, ArcGIS Pro, Python.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Zone d'étude</div>
+    <h2>Un bassin sous l'influence directe de Ouagadougou</h2>
+    <p>Le Massili est un sous-bassin versant du bassin de la Volta Blanche (Nakambé), situé dans le Plateau Central du Burkina Faso, entre les latitudes 11°45′ et 12°45′ Nord et les longitudes 1°15′ et 2°15′ Ouest, pour une superficie d'environ 2 080 km². Il englobe des portions des provinces du Kadiogo, du Ganzourgou et de l'Oubritenga, ce qui le place sous l'influence directe de l'agglomération de Ouagadougou. Sodrotenga, Boukou et Ziniaré en sont les principaux pôles urbains secondaires.</p>
+    <figure><img src="/img/situation-massili.jpg" alt="Carte de situation géographique du sous-bassin du Massili" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>Carte 1 — Situation géographique du sous-bassin du Massili</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Méthodologie</div>
+    <h2>Une démarche séquentielle, de l'image à la décision</h2>
+    <p>Chaque étape mobilise les résultats de la précédente.</p>
+    <div class="steps">
+      <div class="step"><div class="idx">01</div><div><h4>Données satellitaires</h4><p>Trois scènes Landsat en saison sèche, Collection 2 Level-2 : 21 mars 2000 (Landsat 7 ETM+), 7 mars 2015 (Landsat 8 OLI), 19 mars 2025 (Landsat 9 OLI), path/row 195/051, résolution 30 m.</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h4>Prétraitement sous ENVI Classic 5.3</h4><p>Empilement des bandes (Layer Stacking), découpage à l'emprise du sous-bassin (délimitation hydrologique sous ArcGIS Pro), calcul de 4 indices spectraux (NDVI, NDWI, MNDWI, NDBI).</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h4>Classification supervisée SVM</h4><p>5 classes (bâti, végétation, agriculture, sol nu, plan d'eau), noyau RBF, paramètres C = 100 et gamma = 1/n optimisés par validation croisée à 5 plis. Minimum 100 ROI par classe, séparabilité vérifiée par distance de Jeffries-Matusita.</p></div></div>
+      <div class="step"><div class="idx">04</div><div><h4>Validation</h4><p>Matrice de confusion sur 30 % des ROI réservés, précision globale et indice Kappa de Cohen. Seuils de validité : précision ≥ 85 %, Kappa ≥ 0,80.</p></div></div>
+      <div class="step"><div class="idx">05</div><div><h4>Détection de changements</h4><p>Comparaison post-classification (Change Detection Statistics, ENVI Classic) sur 2000–2015 et 2015–2025, puis taux de changement annuels selon la formule de Puyravaud (2003), automatisés sous Python.</p></div></div>
+      <div class="step"><div class="idx">06</div><div><h4>Indice de Pression Urbaine (IPU)</h4><p>Grille régulière d'1 km² (2 227 cellules) sous ArcGIS Pro (Create Fishnet, Clip, Tabulate Area), seuils déterminés par ruptures naturelles de Jenks ; corrélations de Spearman entre IPU et évolution des autres classes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Résultats</div>
+    <h2>Validation des classifications</h2>
+    <p>Les trois classifications SVM ont été validées avec des indices Kappa supérieurs à 0,90, soit une excellente concordance selon l'échelle de Landis et Koch (1977).</p>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Date</th><th>Précision globale</th><th>Indice Kappa</th><th>Statut</th></tr></thead>
+      <tbody>
+      <tr><td>2000</td><td class="n">95,01 %</td><td class="n">0,9374</td><td>✓ Validé</td></tr>
+      <tr><td>2015</td><td class="n">92,65 %</td><td class="n">0,9046</td><td>✓ Validé</td></tr>
+      <tr><td>2025</td><td class="n">93,79 %</td><td class="n">0,9027</td><td>✓ Validé</td></tr>
+      </tbody></table></div>
+
+    <h2 style="margin-top:40px">Occupation du sol, 2000 → 2025</h2>
+    <p>Les zones bâties progressent de 30 449 ha (14,6 % du bassin) en 2000 à 64 415 ha (31,0 %) en 2025, avec une accélération marquée sur 2015–2025. Ce gain s'opère surtout au détriment des sols nus (35,1 % → 16,7 %) et, plus récemment, de la végétation naturelle.</p>
+    <div class="figs three">
+      <figure><img src="/img/occupation-sol-2000.jpg" alt="Carte d'occupation du sol du Massili en 2000" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>2000 — bâti 14,6 %</figcaption></figure>
+      <figure><img src="/img/occupation-sol-2015.jpg" alt="Carte d'occupation du sol du Massili en 2015" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>2015 — bâti 20,8 %</figcaption></figure>
+      <figure><img src="/img/occupation-sol-2025.jpg" alt="Carte d'occupation du sol du Massili en 2025" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>2025 — bâti 31,0 %</figcaption></figure>
+    </div>
+    <figure><img src="/img/evolution-superficies.jpg" alt="Évolution des superficies par classe d'occupation du sol, 2000–2025" width="1400" height="606" loading="lazy" decoding="async"><figcaption>Évolution des superficies par classe, 2000–2025</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Classe</th><th>2000–2015 (%/an)</th><th>2015–2025 (%/an)</th><th>2000–2025 (%/an)</th></tr></thead>
+      <tbody>
+      <tr><td>Zone bâtie</td><td class="n">+2,34</td><td class="n">+3,98</td><td class="n">+3,00</td></tr>
+      <tr><td>Végétation</td><td class="n">+1,10</td><td class="n">−0,96</td><td class="n">+0,27</td></tr>
+      <tr><td>Sol nu</td><td class="n">−3,00</td><td class="n">−2,97</td><td class="n">−2,99</td></tr>
+      <tr><td>Plan d'eau</td><td class="n">−1,68</td><td class="n">−1,00</td><td class="n">−1,41</td></tr>
+      <tr><td>Terre agricole</td><td class="n">−3,32</td><td class="n">+2,31</td><td class="n">−1,07</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Indice de Pression Urbaine</div>
+    <h2>Un front d'urbanisation continu vers le sud-est</h2>
+    <p>Calculé sur une grille de 2 227 cellules d'1 km², l'IPU spatialise l'intensité de l'expansion urbaine. Les valeurs s'étendent de −72,4 % à +99,6 %, avec un arc continu de forte pression dans le secteur sud et sud-est, matérialisant le front d'avancée de Ouagadougou vers Ziniaré.</p>
+    <figure><img src="/img/carte-ipu.jpg" alt="Carte de l'Indice de Pression Urbaine (IPU) du Massili, 2000–2025" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>Indice de Pression Urbaine (IPU), 2000–2025</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Niveau de pression</th><th>Plage IPU</th><th>Cellules</th><th>% du bassin</th></tr></thead>
+      <tbody>
+      <tr><td>Régression / déclin urbain</td><td class="n">&lt; −14</td><td class="n">101</td><td class="n">4,5 %</td></tr>
+      <tr><td>Très faible pression</td><td class="n">−14 à 10</td><td class="n">986</td><td class="n">44,2 %</td></tr>
+      <tr><td>Faible pression</td><td class="n">10 à 29</td><td class="n">684</td><td class="n">30,6 %</td></tr>
+      <tr><td>Pression modérée</td><td class="n">29 à 56</td><td class="n">333</td><td class="n">14,9 %</td></tr>
+      <tr><td>Forte pression</td><td class="n">&gt; 56</td><td class="n">129</td><td class="n">5,8 %</td></tr>
+      </tbody></table></div>
+    <p>Sur l'ensemble de la période, la zone bâtie a consommé 32 587 ha de végétation naturelle (34,3 % du bâti gagné) et 22 697 ha de sols nus (23,9 %). La végétation, davantage que les sols nus, constitue donc la principale ressource foncière du front d'urbanisation.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Corrélations spatiales</div>
+    <h2>Spearman, n = 2 227 cellules</h2>
+    <p>Des tests de corrélation de Spearman quantifient la relation entre expansion urbaine et évolution des autres classes, cellule par cellule.</p>
+    <figure><img src="/img/correlations-spearman.jpg" alt="Corrélations de Spearman entre expansion urbaine et occupation du sol" width="1400" height="1239" loading="lazy" decoding="async"><figcaption>Corrélations entre expansion urbaine et dynamiques d'occupation du sol</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Paire analysée</th><th>rho</th><th>p-value</th></tr></thead>
+      <tbody>
+      <tr><td>Expansion urbaine ↔ végétation naturelle</td><td class="n">−0,473</td><td class="n">&lt; 0,001</td></tr>
+      <tr><td>Expansion urbaine ↔ sol nu</td><td class="n">−0,459</td><td class="n">&lt; 0,001</td></tr>
+      <tr><td>Expansion urbaine ↔ terre agricole</td><td class="n">+0,155</td><td class="n">&lt; 0,001</td></tr>
+      </tbody></table></div>
+    <div class="callout"><p>La végétation naturelle est la ressource foncière la plus fortement mobilisée par le front d'urbanisation (rho = −0,473), suivie de près par les sols nus (rho = −0,459). La faible corrélation positive avec les terres agricoles (rho = +0,155, 2,4 % de variance expliquée) traduit surtout la coexistence spatiale de l'agriculture périurbaine et de l'habitat, non une relation structurante.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Limites</div>
+    <h2>Limites méthodologiques</h2>
+    <ul class="plain">
+      <li>Étude conduite à distance depuis le Nigeria, sans accès terrain au Burkina Faso : validation reposant sur une interprétation visuelle d'images à haute résolution (Google Earth Pro).</li>
+      <li>Confusion spectrale entre bâti traditionnel (banco, tôle) et sols latéritiques nus en saison sèche, affectant la précision de la classe « zone bâtie » (PA = 64 % en 2000, UA = 57 % en 2025).</li>
+      <li>La résolution Landsat (30 m) limite la discrimination fine des jachères récentes et de la végétation naturelle.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Conclusion</div>
+    <h2>Une urbanisation rapide, portée par Ouagadougou</h2>
+    <p>Le sous-bassin du Massili connaît une urbanisation rapide et continue, portée par la proximité de Ouagadougou : les zones bâties ont plus que doublé en 25 ans, avec une accélération nette depuis 2015. L'IPU et les corrélations de Spearman indiquent que cette expansion consomme prioritairement la végétation naturelle et les sols nus, avec des implications directes pour la régulation hydrologique du bassin versant. Ces résultats peuvent appuyer la gestion intégrée du territoire.</p>
+    <a class="btn ghost" href="/fr/projects.html">← Tous les projets</a>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Ignace BAGRE</span>
+    <span>Analyse géospatiale · Télédétection · Ressources en eau</span>
+    <span>Ouagadougou, Burkina Faso · <a href="mailto:ignacebagre446@gmail.com">ignacebagre446@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

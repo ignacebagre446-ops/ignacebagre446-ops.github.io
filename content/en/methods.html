@@ -1,0 +1,49 @@
+---
+title: Statistical methods — clustering, ROC and random forest | Ignace BAGRE
+description: Teaching exercises in statistics and machine learning (clustering, ROC curve, random-forest variable importance) on the Titanic dataset.
+coord: Statistical methods
+---
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag"><span class="dot"></span>Teaching exercise</span>
+    <div class="eyebrow">Statistics and machine learning</div>
+    <h1>Applied exercises in statistics and machine learning</h1>
+    <p class="lede">A space separate from my environmental research, for statistical and machine-learning methods I practise: clustering, classification and model evaluation. The dataset here is a standard teaching dataset; the purpose is to document the method, not a real-world finding.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Case study</div>
+    <h2>Survival prediction — the Titanic dataset</h2>
+    <p>A classic supervised-classification exercise, used here to show three complementary methods: unsupervised exploration by clustering, model evaluation with a ROC curve, and model interpretation through variable importance (random forest).</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">01 — Exploration</div>
+    <h2>Data structure through clustering</h2>
+    <p>Individuals projected on the first two dimensions of a factor analysis and grouped into 4 clusters. The convex hulls show groups that are fairly well separated on the first axis (38.6 % of variance explained), with a notable overlap between clusters 1 and 4.</p>
+    <figure><img src="/img/stats-cluster.png" alt="Clustering plot: projection on two dimensions with four groups"><figcaption>Figure 1 — Clustering of individuals (Dim1 38.6 % · Dim2 29.6 % of variance)</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">02 — Evaluation</div>
+    <h2>Performance of the logistic model</h2>
+    <p>ROC curve on the test set for a logistic-regression model predicting survival. The curve is clearly above the diagonal (random classification), which indicates good discrimination between the two classes.</p>
+    <figure><img src="/img/stats-roc.png" alt="ROC curve of the logistic regression model on the test set"><figcaption>Figure 2 — ROC curve, logistic model (test set)</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">03 — Interpretation</div>
+    <h2>Variable importance (random forest)</h2>
+    <p>Predictors ranked by two criteria: the mean decrease in accuracy and the mean decrease in the Gini index when a variable is removed from the model. Sex and fare come out as the most decisive variables, consistent with historical accounts of the sinking.</p>
+    <figure><img src="/img/stats-rf-importance.png" alt="Variable-importance plot for the random forest model"><figcaption>Figure 3 — Variable importance, random forest</figcaption></figure>
+    <div class="callout"><p>These three methods (unsupervised, linear and tree-based) give complementary readings of the same classification problem and show a set of statistical tools I can apply beyond remote-sensing projects.</p></div>
+  </div>
+</section>

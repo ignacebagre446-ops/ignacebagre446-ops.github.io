@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques et méthodes — clustering, ROC et forêt aléatoire | Ignace BAGRE</title>
+<meta name="description" content="Exercices pédagogiques de statistique et d&#x27;apprentissage automatique (clustering, courbe ROC, importance des variables en forêt aléatoire) sur le jeu de données Titanic.">
+<link rel="canonical" href="https://ignacebagre.me/fr/methods.html">
+<link rel="alternate" hreflang="en" href="https://ignacebagre.me/methods.html">
+<link rel="alternate" hreflang="fr" href="https://ignacebagre.me/fr/methods.html">
+<link rel="alternate" hreflang="x-default" href="https://ignacebagre.me/methods.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ignace BAGRE">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Statistiques et méthodes — clustering, ROC et forêt aléatoire | Ignace BAGRE">
+<meta property="og:description" content="Exercices pédagogiques de statistique et d&#x27;apprentissage automatique (clustering, courbe ROC, importance des variables en forêt aléatoire) sur le jeu de données Titanic.">
+<meta property="og:url" content="https://ignacebagre.me/fr/methods.html">
+<meta property="og:image" content="https://ignacebagre.me/img/og-cover-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f2e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="/fr/">IGNACE BAGRE</a>
+    <div class="nav-right">
+      <nav class="primary" aria-label="Main"><a href="/fr/">Accueil</a><a href="/fr/about.html">À propos</a><a href="/fr/projects.html">Projets</a><a href="/fr/skills.html" aria-current="page">Compétences</a><a href="/fr/resources.html">Ressources</a><a href="/fr/contact.html">Contact</a></nav>
+      <a class="lang" href="/methods.html" hreflang="en" lang="en" title="Read in English">EN</a>
+    </div>
+  </div>
+  <div class="wrap coord">Statistiques et méthodes</div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag"><span class="dot"></span>Exercice pédagogique</span>
+    <div class="eyebrow">Statistique et apprentissage automatique</div>
+    <h1>Exercices appliqués en statistique et apprentissage automatique</h1>
+    <p class="lede">Un espace distinct de mes projets de recherche environnementale, dédié aux méthodes statistiques et d'apprentissage automatique que je pratique : clustering, classification, évaluation de modèles. Le jeu de données est un jeu pédagogique standard ; l'objectif est de documenter la méthode, pas de produire un résultat de terrain.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Cas d'étude</div>
+    <h2>Prédiction de survie — jeu de données Titanic</h2>
+    <p>Exercice classique de classification supervisée, utilisé ici pour illustrer trois méthodes complémentaires : une exploration non supervisée par clustering, une évaluation de modèle par courbe ROC et une interprétation de modèle par importance des variables (forêt aléatoire).</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">01 — Exploration</div>
+    <h2>Structure des données par clustering</h2>
+    <p>Projection des individus sur les deux premières dimensions d'une analyse factorielle, avec regroupement en 4 clusters. Les enveloppes convexes montrent des groupes assez bien séparés sur le premier axe (38,6 % de variance expliquée), avec un chevauchement notable entre les clusters 1 et 4.</p>
+    <figure><img src="/img/stats-cluster.png" alt="Graphique de clustering : projection sur deux dimensions avec 4 groupes" width="666" height="516" loading="lazy" decoding="async"><figcaption>Figure 1 — Clustering des individus (Dim1 38,6 % · Dim2 29,6 % de variance)</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">02 — Évaluation</div>
+    <h2>Performance du modèle logistique</h2>
+    <p>Courbe ROC sur le jeu de test pour un modèle de régression logistique prédisant la survie. La courbe s'écarte nettement de la diagonale (classification aléatoire), ce qui indique une bonne capacité de discrimination entre les deux classes.</p>
+    <figure><img src="/img/stats-roc.png" alt="Courbe ROC du modèle de régression logistique sur le jeu de test" width="666" height="516" loading="lazy" decoding="async"><figcaption>Figure 2 — Courbe ROC, modèle logistique (jeu de test)</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">03 — Interprétation</div>
+    <h2>Importance des variables (forêt aléatoire)</h2>
+    <p>Classement des variables prédictives selon deux critères : la baisse de précision moyenne et la baisse moyenne de l'indice de Gini lorsqu'elles sont retirées du modèle. Le sexe et le tarif payé ressortent comme les variables les plus déterminantes, ce qui est cohérent avec les analyses historiques du naufrage.</p>
+    <figure><img src="/img/stats-rf-importance.png" alt="Graphique d'importance des variables pour le modèle de forêt aléatoire" width="666" height="516" loading="lazy" decoding="async"><figcaption>Figure 3 — Importance des variables, forêt aléatoire</figcaption></figure>
+    <div class="callout"><p>Ces trois méthodes (non supervisée, linéaire et à base d'arbres) offrent des lectures complémentaires d'un même problème de classification et montrent une palette d'outils statistiques mobilisables au-delà des projets de télédétection.</p></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Ignace BAGRE</span>
+    <span>Analyse géospatiale · Télédétection · Ressources en eau</span>
+    <span>Ouagadougou, Burkina Faso · <a href="mailto:ignacebagre446@gmail.com">ignacebagre446@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

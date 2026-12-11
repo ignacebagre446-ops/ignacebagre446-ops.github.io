@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forêt classée de Tiogo — suivi de la déforestation avec Sentinel-2 | Ignace BAGRE</title>
+<meta name="description" content="La classification KNN d&#x27;images Sentinel-2 (2017 et 2025) montre une perte de 47,5 % du couvert ligneux dans la forêt classée de Tiogo, Burkina Faso. Méthode, validation et limites.">
+<link rel="canonical" href="https://ignacebagre.me/fr/tiogo.html">
+<link rel="alternate" hreflang="en" href="https://ignacebagre.me/tiogo.html">
+<link rel="alternate" hreflang="fr" href="https://ignacebagre.me/fr/tiogo.html">
+<link rel="alternate" hreflang="x-default" href="https://ignacebagre.me/tiogo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ignace BAGRE">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Forêt classée de Tiogo — suivi de la déforestation avec Sentinel-2 | Ignace BAGRE">
+<meta property="og:description" content="La classification KNN d&#x27;images Sentinel-2 (2017 et 2025) montre une perte de 47,5 % du couvert ligneux dans la forêt classée de Tiogo, Burkina Faso. Méthode, validation et limites.">
+<meta property="og:url" content="https://ignacebagre.me/fr/tiogo.html">
+<meta property="og:image" content="https://ignacebagre.me/img/og-cover-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f2e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="logo" href="/fr/">IGNACE BAGRE</a>
+    <div class="nav-right">
+      <nav class="primary" aria-label="Main"><a href="/fr/">Accueil</a><a href="/fr/about.html">À propos</a><a href="/fr/projects.html" aria-current="page">Projets</a><a href="/fr/skills.html">Compétences</a><a href="/fr/resources.html">Ressources</a><a href="/fr/contact.html">Contact</a></nav>
+      <a class="lang" href="/tiogo.html" hreflang="en" lang="en" title="Read in English">EN</a>
+    </div>
+  </div>
+  <div class="wrap coord">12°13′–12°24′ N · 2°42′–2°52′ O — Province du Sanguié, Burkina Faso</div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag done"><span class="dot"></span>Terminé</span>
+    <div class="eyebrow">Forêt classée · Télédétection</div>
+    <h1>Suivi de la déforestation dans la forêt classée de Tiogo</h1>
+    <p class="lede">Classification supervisée KNN sur images Sentinel-2 de saison sèche (2017 et 2025), évaluée par matrice de confusion et coefficient Kappa sur des points de validation indépendants.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">−47,5 %</div><div class="label">Couvert ligneux perdu (2017–2025)</div></div>
+      <div class="stat-box"><div class="num">−7,85 %/an</div><div class="label">Taux de déforestation (méthode FAO)</div></div>
+      <div class="stat-box"><div class="num">30 669 ha</div><div class="label">Superficie de la forêt classée</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>En bref</h2>
+    <dl class="glance">
+      <dt>Question</dt><dd>Quelle part du couvert ligneux la forêt classée de Tiogo a-t-elle perdue entre 2017 et 2025 ?</dd>
+      <dt>Données</dt><dd>Sentinel-2 L2A (réflectance de surface), 19 février 2017 et 12 février 2025, saison sèche, couverture nuageuse quasi nulle. Rééchantillonnage à 10 m.</dd>
+      <dt>Méthode</dt><dd>Classification supervisée K plus proches voisins, cinq classes, environ 250 polygones d'entraînement par date.</dd>
+      <dt>Validation</dt><dd>142 (2017) et 144 (2025) points indépendants ; précision globale 70,4 % et 73,2 %, Kappa 0,617 et 0,664.</dd>
+      <dt>Outils</dt><dd>SNAP, Python (rasterio, scikit-learn).</dd>
+    </dl>
+    <div class="legend" style="margin-top:18px">
+      <span class="chip eau"><i></i>Eau</span><span class="chip foret"><i></i>Forêt galerie</span><span class="chip savane-a"><i></i>Savane arborée</span><span class="chip savane-b"><i></i>Savane arbustive</span><span class="chip sol"><i></i>Sol nu</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Contexte</div>
+    <h2>Une forêt protégée sous pression croissante</h2>
+    <p>La forêt classée de Tiogo, dans la province du Sanguié, est l'une des principales forêts classées du Centre-Ouest du Burkina Faso. Malgré son statut de protection légale, elle subit des défrichements agricoles, l'exploitation du bois et, depuis les années 2010, une expansion rapide de l'orpaillage artisanal.</p>
+    <p>Les études antérieures (Coulibaly, 2018 ; Kaboré, 2020) documentaient une perte de 47 à 49 % des savanes arborées entre 1990 et 2019, mais aucune n'intégrait la période récente 2017–2025, marquée par une intensification des pressions. Ce projet comble cette lacune.</p>
+    <figure><img src="/img/zone_etude_tiogo.jpg" alt="Carte de situation géographique de la forêt classée de Tiogo" width="1400" height="1049" loading="lazy" decoding="async"><figcaption>Carte 1 — Situation géographique de la zone d'étude</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Méthode</div>
+    <h2>De l'image satellite à la carte validée</h2>
+    <p>Deux images Sentinel-2 (niveau L2A, réflectance de surface) ont été acquises en saison sèche pour limiter les biais phénologiques : 19 février 2017 et 12 février 2025.</p>
+    <div class="steps">
+      <div class="step"><div class="idx">01</div><div><h4>Prétraitement (SNAP)</h4><p>Rééchantillonnage à 10 m, extraction de la zone d'étude par shapefile, masquage des nuages via la bande SCL.</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h4>Indices spectraux</h4><p>Calcul du NDVI (végétation), NDWI (eau libre) et BSI (sols nus), empilés avec les bandes B2, B3, B4, B8, B11.</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h4>Classification supervisée KNN</h4><p>5 classes : forêt galerie, savane arborée, savane arbustive, sol nu, eau. Environ 250 polygones d'entraînement par date.</p></div></div>
+      <div class="step"><div class="idx">04</div><div><h4>Validation indépendante</h4><p>142 (2017) et 144 (2025) points de validation, matrice de confusion et coefficient Kappa via scikit-learn.</p></div></div>
+      <div class="step"><div class="idx">05</div><div><h4>Analyse de la dynamique</h4><p>Comparaison pixel à pixel (rasterio), matrice de transition et taux de déforestation annuel (formule FAO).</p></div></div>
+    </div>
+    <figure><img src="/img/methodologie.jpg" alt="Chaîne de traitement complète, de l'image satellite brute à la cartographie finale" width="627" height="449" loading="lazy" decoding="async"><figcaption>Figure 1 — Chaîne de traitement, de l'image brute à la cartographie finale</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Résultats</div>
+    <h2>Précision de la classification</h2>
+    <p>La classification 2017 atteint une précision globale de 70,4 % (Kappa 0,617) ; celle de 2025, 73,2 % (Kappa 0,664), soit un accord « substantiel » selon l'échelle de Landis et Koch. La principale confusion se situe entre savane arborée et savane arbustive, deux strates spectralement proches en saison sèche.</p>
+    <div class="figs">
+      <figure><img src="/img/matrice_conf_2017.png" alt="Matrice de confusion de la classification 2017" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Figure 2 — Matrice de confusion, 2017 (142 points)</figcaption></figure>
+      <figure><img src="/img/matrice_conf_2025.png" alt="Matrice de confusion de la classification 2025" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Figure 3 — Matrice de confusion, 2025 (144 points)</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:40px">Occupation du sol, 2017 vs 2025</h2>
+    <p>En 2017, la savane arborée dominait avec 67,2 % de la superficie. En 2025, elle n'en représente plus que 32,4 %, dépassée par la savane arbustive (35,7 %), signe d'une dégradation progressive plutôt que d'une déforestation brutale et directe.</p>
+    <div class="timeline">
+      <div class="item"><span class="year">2017</span><h3>67,2 % de savane arborée</h3><p>Image Sentinel-2 de référence, classification KNN initiale.</p></div>
+      <div class="item"><span class="year">2017 → 2025</span><h3>−47,5 % de couvert ligneux</h3><p>Dégradation progressive : éclaircissement de la canopée avant conversion.</p></div>
+      <div class="item"><span class="year">2025</span><h3>32,4 % de savane arborée</h3><p>La savane arbustive devient dominante (35,7 %).</p></div>
+    </div>
+    <div class="figs">
+      <figure><img src="/img/ocs_2017.jpg" alt="Carte d'occupation du sol de la forêt classée de Tiogo en 2017" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>Carte 2 — Occupation du sol, 2017</figcaption></figure>
+      <figure><img src="/img/ocs_2025.jpg" alt="Carte d'occupation du sol de la forêt classée de Tiogo en 2025" width="1400" height="1081" loading="lazy" decoding="async"><figcaption>Carte 3 — Occupation du sol, 2025</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:40px">Dynamique de la déforestation</h2>
+    <p>Seuls 8 509 ha de savane arborée (39,8 % de sa superficie initiale) ont conservé leur classe entre 2017 et 2025. La majeure partie s'est dégradée vers la savane arbustive (8 445 ha) ou le sol nu (3 610 ha), un éclaircissement progressif de la canopée avant conversion complète.</p>
+    <figure><img src="/img/heatmap_transition.png" alt="Matrice de transition 2017 vers 2025, en hectares" width="1400" height="1089" loading="lazy" decoding="async"><figcaption>Figure 4 — Matrice de transition 2017 → 2025 (en hectares)</figcaption></figure>
+    <figure><img src="/img/evolution_superficies.png" alt="Évolution des superficies par classe d'occupation du sol, Tiogo 2017–2025" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Figure 5 — Évolution des superficies par classe, 2017–2025</figcaption></figure>
+    <div class="callout"><p>Le taux de −7,85 %/an est nettement supérieur aux tendances des décennies précédentes (moins de 2 %/an entre 1990 et 2019), ce qui suggère une accélération récente de la déforestation, probablement liée à l'expansion agricole et à l'essor de l'orpaillage artisanal depuis 2012. Ce lien est une interprétation, non une mesure directe de cette classification.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Limites</h2>
+    <ul class="plain">
+      <li>La précision globale est de 70–73 % et la principale confusion oppose savane arborée et savane arbustive, les deux classes qui portent le chiffre de couvert ligneux. Le −47,5 % doit se lire avec cette incertitude.</li>
+      <li>Deux dates seulement : l'étude montre le changement entre 2017 et 2025, pas son calendrier.</li>
+      <li>Les causes (agriculture, exploitation du bois, orpaillage) ne sont pas cartographiées ici.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <span class="status-tag"><span class="dot"></span>En cours</span>
+    <div class="eyebrow">Prochaine étape</div>
+    <h2>Comparer KNN et deep learning</h2>
+    <p>Un modèle CNN a déjà été entraîné sur EuroSAT (94,8 % de précision test) comme base de transfer learning. L'étape suivante consiste à l'adapter, via un U-Net, aux 8 canaux utilisés ici (bandes Sentinel-2 et indices spectraux), puis à l'évaluer sur les mêmes points de validation que la classification KNN, pour une comparaison directe entre les deux approches.</p>
+    <a class="btn ghost" href="/fr/deep-learning.html">Voir le volet deep learning →</a>
+    <a class="btn ghost" href="/fr/projects.html">← Tous les projets</a>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Ignace BAGRE</span>
+    <span>Analyse géospatiale · Télédétection · Ressources en eau</span>
+    <span>Ouagadougou, Burkina Faso · <a href="mailto:ignacebagre446@gmail.com">ignacebagre446@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

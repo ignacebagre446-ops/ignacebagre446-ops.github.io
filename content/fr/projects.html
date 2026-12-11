@@ -1,0 +1,77 @@
+---
+title: Projets — Ignace BAGRE | Télédétection, SIG et bases de données spatiales
+description: Études de cas sur l'occupation du sol, la pression urbaine et la déforestation au Burkina Faso, deep learning sur images satellites et projets de bases de données spatiales.
+coord: Trois territoires, trois lectures du changement
+---
+<section class="page-head">
+  <div class="wrap narrow">
+    <div class="eyebrow">Recherche appliquée</div>
+    <h1>Projets</h1>
+    <p class="lede">Chaque étude de cas applique la télédétection et les SIG à une question environnementale concrète en Afrique de l'Ouest, avec données, méthode, validation et limites explicitées.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap stack">
+    <a class="card project-row" href="/fr/tiogo.html">
+      <div>
+        <span class="tag">Occupation du sol · Sentinel-2</span>
+        <h3>Forêt classée de Tiogo — suivi de la déforestation</h3>
+        <p>Classification supervisée KNN sur images Sentinel-2 de saison sèche (2017 et 2025). Taux de déforestation annuel de −7,85 %, évalué par matrice de confusion et Kappa sur des points de validation indépendants.</p>
+        <span class="place">Province du Sanguié · 30 669 ha</span>
+      </div>
+      <div class="stat">−47,5 %</div>
+    </a>
+    <a class="card project-row" href="/fr/massili.html">
+      <div>
+        <span class="tag">Occupation du sol · Landsat · Mémoire de master</span>
+        <h3>Massili — dynamiques spatio-temporelles</h3>
+        <p>Classification SVM de Landsat 2000, 2015 et 2025, taux de changement (formule de Puyravaud), corrélations de Spearman et Indice de Pression Urbaine sur une grille de 1 km².</p>
+        <span class="place">Sous-bassin du Massili · Burkina Faso</span>
+      </div>
+      <div class="stat">31,0 % de bâti</div>
+    </a>
+    <a class="card project-row" href="/fr/deep-learning.html">
+      <div>
+        <span class="tag">Deep learning · En cours</span>
+        <h3>CNN et U-Net pour la classification d'images satellites</h3>
+        <p>Un CNN entraîné sur EuroSAT (94,8 % de précision test) est en cours d'adaptation à un U-Net à 8 canaux pour le comparer aux classificateurs classiques sur les mêmes points de validation.</p>
+        <span class="place">PyTorch · rasterio · scikit-learn</span>
+      </div>
+      <div class="stat">94,8 %</div>
+    </a>
+    <div class="card project-row soon">
+      <div>
+        <span class="tag">Ressource en eau · En cours</span>
+        <h3>Barrage de Loumbila — qualité de l'eau</h3>
+        <p>Système de surveillance combinant télédétection, données climatiques (NASA POWER) et enregistrements de terrain (DGRE, 2012–2025) pour estimer et suivre la qualité de l'eau. La turbidité passe de 7,4 à 458 NTU sur 13 ans d'enregistrements. Page d'étude de cas à venir.</p>
+        <span class="place">Barrage de Loumbila · Plateau Central</span>
+      </div>
+      <div class="stat">7,4 → 458 NTU</div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><h2>Bases de données spatiales et back-ends</h2></div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">PostgreSQL · FastAPI</span>
+        <h3>Cabinet BAGRE — application de gestion pour cabinet d'avocat</h3>
+        <p>Schéma relationnel de 12 tables (dossiers, clients, audiences, échéances, facturation), back-end FastAPI sécurisé (authentification par session, mots de passe hachés bcrypt) et interface web sur mesure. Déployé en production sur Render avec une base PostgreSQL Neon managée.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Merise · PostgreSQL</span>
+        <h3>Bon Samaritain — base de données d'une activité d'alimentation</h3>
+        <p>Modélisation Merise complète (MCD, MLD, MPD, règles de gestion, dictionnaire de données, schéma SQL) et triggers PostgreSQL qui mettent à jour le stock en temps réel lors des achats et des ventes.</p>
+      </div>
+      <div class="card">
+        <span class="tag">PostGIS</span>
+        <h3>Bureau de géomètre — schéma de base de données géospatiale</h3>
+        <p>Schéma PostgreSQL/PostGIS pour la gestion de parcelles cadastrales et de relevés topographiques, avec géométries et index spatiaux GiST.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:.88rem">Le code de ces trois projets est dans des dépôts privés ; je peux le partager sur demande.</p>
+  </div>
+</section>

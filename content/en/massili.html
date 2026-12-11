@@ -1,0 +1,146 @@
+---
+title: Massili — 25 years of urban expansion from Landsat | Ignace BAGRE
+description: SVM classification of Landsat 2000, 2015 and 2025, Puyravaud rates of change and an Urban Pressure Index on the Massili sub-basin near Ouagadougou, Burkina Faso (MSc thesis).
+coord: 11°45′–12°45′ N · 1°15′–2°15′ W — Plateau Central, Burkina Faso
+---
+<section class="page-head">
+  <div class="wrap narrow">
+    <span class="status-tag done"><span class="dot"></span>MSc thesis · AFRIGIST · 2026</span>
+    <div class="eyebrow">Land cover · Urban growth</div>
+    <h1>Massili — spatio-temporal dynamics of land cover</h1>
+    <p class="lede">SVM classification of multi-date Landsat images (2000, 2015, 2025), change detection and an Urban Pressure Index for the Massili sub-basin in the Plateau Central of Burkina Faso, directly influenced by Ouagadougou.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">31.0 %</div><div class="label">Built-up area in 2025 (14.6 % in 2000)</div></div>
+      <div class="stat-box"><div class="num">+3.98 %/yr</div><div class="label">Urban growth 2015–2025 (Puyravaud)</div></div>
+      <div class="stat-box"><div class="num">≥ 0.90</div><div class="label">Kappa on all three dates (SVM)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>At a glance</h2>
+    <dl class="glance">
+      <dt>Question</dt><dd>How fast is the built-up area growing around Ouagadougou, and which land does it consume?</dd>
+      <dt>Data</dt><dd>Landsat Collection 2 Level-2, dry season, path/row 195/051, 30 m: 21 Mar 2000 (Landsat 7 ETM+), 7 Mar 2015 (Landsat 8 OLI), 19 Mar 2025 (Landsat 9 OLI).</dd>
+      <dt>Method</dt><dd>SVM (RBF kernel) with five classes, post-classification change detection, Puyravaud rates, Urban Pressure Index on a 1 km² grid, Spearman correlations.</dd>
+      <dt>Validation</dt><dd>30 % of regions of interest held out; overall accuracy 92.7–95.0 %, Kappa 0.903–0.937.</dd>
+      <dt>Tools</dt><dd>ENVI Classic 5.3, ArcGIS Pro, Python.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Study area</div>
+    <h2>A basin under the direct influence of Ouagadougou</h2>
+    <p>The Massili is a sub-basin of the White Volta (Nakambé) basin in the Plateau Central of Burkina Faso, between latitudes 11°45′ and 12°45′ N and longitudes 1°15′ and 2°15′ W, covering about 2,080 km². It includes parts of the Kadiogo, Ganzourgou and Oubritenga provinces, which places it under the direct influence of the Ouagadougou agglomeration. Sodrotenga, Boukou and Ziniaré are the main secondary urban centres.</p>
+    <figure><img src="/img/situation-massili.jpg" alt="Location map of the Massili sub-basin"><figcaption>Map 1 — Location of the Massili sub-basin</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Method</div>
+    <h2>A sequential workflow, from image to decision</h2>
+    <p>Each step uses the results of the previous one.</p>
+    <div class="steps">
+      <div class="step"><div class="idx">01</div><div><h4>Satellite data</h4><p>Three dry-season Landsat scenes, Collection 2 Level-2: 21 March 2000 (Landsat 7 ETM+), 7 March 2015 (Landsat 8 OLI) and 19 March 2025 (Landsat 9 OLI), path/row 195/051, 30 m resolution.</p></div></div>
+      <div class="step"><div class="idx">02</div><div><h4>Pre-processing in ENVI Classic 5.3</h4><p>Layer stacking, clipping to the sub-basin boundary (hydrological delineation in ArcGIS Pro), and four spectral indices: NDVI, NDWI, MNDWI and NDBI.</p></div></div>
+      <div class="step"><div class="idx">03</div><div><h4>Supervised SVM classification</h4><p>Five classes (built-up, vegetation, agriculture, bare soil, water body), RBF kernel with C = 100 and gamma = 1/n tuned by 5-fold cross-validation. At least 100 regions of interest per class, with separability checked by the Jeffries–Matusita distance.</p></div></div>
+      <div class="step"><div class="idx">04</div><div><h4>Validation</h4><p>Confusion matrix on 30 % of the regions of interest held out, overall accuracy and Cohen’s Kappa. Thresholds for acceptance: accuracy ≥ 85 % and Kappa ≥ 0.80.</p></div></div>
+      <div class="step"><div class="idx">05</div><div><h4>Change detection</h4><p>Post-classification comparison (Change Detection Statistics, ENVI Classic) for 2000–2015 and 2015–2025, then annual rates of change with the Puyravaud (2003) formula, automated in Python.</p></div></div>
+      <div class="step"><div class="idx">06</div><div><h4>Urban Pressure Index (UPI)</h4><p>Regular 1 km² grid (2,227 cells) in ArcGIS Pro (Create Fishnet, Clip, Tabulate Area), thresholds set with Jenks natural breaks, and Spearman correlations between the UPI and the change in the other classes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Results</div>
+    <h2>Validation of the classifications</h2>
+    <p>The three SVM classifications were validated with Kappa above 0.90, an excellent agreement on the Landis and Koch (1977) scale.</p>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Date</th><th>Overall accuracy</th><th>Kappa</th><th>Status</th></tr></thead>
+      <tbody>
+      <tr><td>2000</td><td class="n">95.01 %</td><td class="n">0.9374</td><td>✓ Valid</td></tr>
+      <tr><td>2015</td><td class="n">92.65 %</td><td class="n">0.9046</td><td>✓ Valid</td></tr>
+      <tr><td>2025</td><td class="n">93.79 %</td><td class="n">0.9027</td><td>✓ Valid</td></tr>
+      </tbody></table></div>
+
+    <h2 style="margin-top:40px">Land cover, 2000 → 2025</h2>
+    <p>Built-up area grows from 30,449 ha (14.6 % of the basin) in 2000 to 64,415 ha (31.0 %) in 2025, with a marked acceleration over 2015–2025. The gain comes mostly at the expense of bare soil (35.1 % → 16.7 %) and, more recently, of natural vegetation.</p>
+    <div class="figs three">
+      <figure><img src="/img/occupation-sol-2000.jpg" alt="Land-cover map of the Massili in 2000"><figcaption>2000 — built-up 14.6 %</figcaption></figure>
+      <figure><img src="/img/occupation-sol-2015.jpg" alt="Land-cover map of the Massili in 2015"><figcaption>2015 — built-up 20.8 %</figcaption></figure>
+      <figure><img src="/img/occupation-sol-2025.jpg" alt="Land-cover map of the Massili in 2025"><figcaption>2025 — built-up 31.0 %</figcaption></figure>
+    </div>
+    <figure><img src="/img/evolution-superficies.jpg" alt="Change in area by land-cover class, 2000–2025"><figcaption>Area by class, 2000–2025</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Class</th><th>2000–2015 (%/yr)</th><th>2015–2025 (%/yr)</th><th>2000–2025 (%/yr)</th></tr></thead>
+      <tbody>
+      <tr><td>Built-up</td><td class="n">+2.34</td><td class="n">+3.98</td><td class="n">+3.00</td></tr>
+      <tr><td>Vegetation</td><td class="n">+1.10</td><td class="n">−0.96</td><td class="n">+0.27</td></tr>
+      <tr><td>Bare soil</td><td class="n">−3.00</td><td class="n">−2.97</td><td class="n">−2.99</td></tr>
+      <tr><td>Water body</td><td class="n">−1.68</td><td class="n">−1.00</td><td class="n">−1.41</td></tr>
+      <tr><td>Agricultural land</td><td class="n">−3.32</td><td class="n">+2.31</td><td class="n">−1.07</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Urban Pressure Index</div>
+    <h2>A continuous urban front towards the south-east</h2>
+    <p>Computed on a grid of 2,227 cells of 1 km², the UPI maps the intensity of urban expansion. Values range from −72.4 % to +99.6 %, with a continuous arc of high pressure in the south and south-east that traces the advance of Ouagadougou towards Ziniaré.</p>
+    <figure><img src="/img/carte-ipu.jpg" alt="Map of the Urban Pressure Index of the Massili, 2000–2025"><figcaption>Urban Pressure Index (UPI), 2000–2025</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Pressure level</th><th>UPI range</th><th>Cells</th><th>% of basin</th></tr></thead>
+      <tbody>
+      <tr><td>Decline / urban regression</td><td class="n">&lt; −14</td><td class="n">101</td><td class="n">4.5 %</td></tr>
+      <tr><td>Very low pressure</td><td class="n">−14 to 10</td><td class="n">986</td><td class="n">44.2 %</td></tr>
+      <tr><td>Low pressure</td><td class="n">10 to 29</td><td class="n">684</td><td class="n">30.6 %</td></tr>
+      <tr><td>Moderate pressure</td><td class="n">29 to 56</td><td class="n">333</td><td class="n">14.9 %</td></tr>
+      <tr><td>High pressure</td><td class="n">&gt; 56</td><td class="n">129</td><td class="n">5.8 %</td></tr>
+      </tbody></table></div>
+    <p>Over the whole period, built-up land consumed 32,587 ha of natural vegetation (34.3 % of the built-up gain) and 22,697 ha of bare soil (23.9 %). Vegetation, more than bare soil, is therefore the main land reserve for the urban front.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Spatial correlations</div>
+    <h2>Spearman, n = 2,227 cells</h2>
+    <p>Spearman correlation tests quantify, cell by cell, the relationship between urban expansion and the change in the other classes.</p>
+    <figure><img src="/img/correlations-spearman.jpg" alt="Spearman correlations between urban expansion and land-cover change"><figcaption>Correlations between urban expansion and land-cover dynamics</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Pair</th><th>rho</th><th>p-value</th></tr></thead>
+      <tbody>
+      <tr><td>Urban expansion ↔ natural vegetation</td><td class="n">−0.473</td><td class="n">&lt; 0.001</td></tr>
+      <tr><td>Urban expansion ↔ bare soil</td><td class="n">−0.459</td><td class="n">&lt; 0.001</td></tr>
+      <tr><td>Urban expansion ↔ agricultural land</td><td class="n">+0.155</td><td class="n">&lt; 0.001</td></tr>
+      </tbody></table></div>
+    <div class="callout"><p>Natural vegetation is the land reserve most strongly drawn on by the urban front (rho = −0.473), closely followed by bare soil (rho = −0.459). The weak positive correlation with agricultural land (rho = +0.155, 2.4 % of variance explained) mainly reflects the spatial coexistence of peri-urban farming and housing, not a structural relationship.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Limits</div>
+    <h2>Methodological limits</h2>
+    <ul class="plain">
+      <li>The study was carried out remotely from Nigeria, with no field access in Burkina Faso. Validation relies on visual interpretation of high-resolution imagery (Google Earth Pro).</li>
+      <li>Spectral confusion between traditional buildings (mud brick, sheet metal) and bare lateritic soils in the dry season affects the built-up class (producer’s accuracy 64 % in 2000, user’s accuracy 57 % in 2025).</li>
+      <li>The 30 m Landsat resolution limits the fine discrimination of recent fallows and natural vegetation.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="eyebrow">Conclusion</div>
+    <h2>Fast urbanisation driven by Ouagadougou</h2>
+    <p>The Massili sub-basin is urbanising quickly and continuously because of its proximity to Ouagadougou: built-up areas have more than doubled in 25 years, with a clear acceleration since 2015. The UPI and the Spearman correlations indicate that this expansion consumes mainly natural vegetation and bare soil, with direct implications for the hydrological regulation of the catchment. These results can support integrated land management.</p>
+    <a class="btn ghost" href="/projects.html">← All projects</a>
+  </div>
+</section>
