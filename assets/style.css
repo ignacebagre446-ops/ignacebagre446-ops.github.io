@@ -188,3 +188,15 @@ footer.site-footer{border-top:1px solid var(--line);padding:26px 0;font-size:.82
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.site-header,.banner,.cta-row,footer{display:none}body{background:#fff}}
+
+/* Study-area map */
+.map-fig{margin:18px 0 0;max-width:640px}
+.sitemap{width:100%;height:auto;display:block;background:var(--paper-dim);border:1px solid var(--line)}
+.sitemap .ng{fill:#f6f2e8;stroke:rgba(16,38,43,.28);stroke-width:.8}
+.sitemap .bf{fill:#d9e1c0;stroke:var(--forest);stroke-width:1.2}
+.sitemap .bx{fill:rgba(27,102,112,.18);stroke:var(--water);stroke-width:1.6}
+.sitemap .bx.tiogo{fill:rgba(47,82,51,.35);stroke:var(--forest)}
+.sitemap .pt{fill:var(--ink)}
+.sitemap text{font:500 11px 'IBM Plex Mono',monospace;fill:var(--ink)}
+.sitemap .cty{font:500 13px 'Spectral',Georgia,serif;fill:var(--forest);letter-spacing:.08em}
+.map-fig figcaption{font-size:.8rem;color:var(--text-soft);margin-top:8px}
