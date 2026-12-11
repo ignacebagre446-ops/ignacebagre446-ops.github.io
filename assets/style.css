@@ -210,3 +210,13 @@ footer.site-footer{border-top:1px solid var(--line);padding:26px 0;font-size:.82
 .proof b{display:block;font:600 1.5rem 'Spectral',Georgia,serif;color:var(--ink);line-height:1.1}
 .proof span{display:block;font-size:.84rem;color:var(--text-soft);margin-top:4px;line-height:1.4}
 @media(max-width:800px){.proof{grid-template-columns:1fr 1fr}.proof>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.proof>div:nth-child(-n+2){border-top:0}}
+
+/* Visual upgrade: map thumbnails, stronger CTAs */
+.thumb{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border:1px solid var(--line);background:var(--paper-dim);margin-bottom:4px}
+.project-row.has-thumb{grid-template-columns:220px 1fr auto;align-items:center}
+.project-row.has-thumb .thumb{margin:0}
+.btn.accent{background:var(--water);border-color:var(--water);color:#fff}
+.btn.accent:hover{background:var(--ink);border-color:var(--ink)}
+.links-row a{border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink);background:#fbf9f2;font-weight:500}
+.links-row a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:800px){.project-row.has-thumb{grid-template-columns:1fr}}
