@@ -220,3 +220,5 @@ footer.site-footer{border-top:1px solid var(--line);padding:26px 0;font-size:.82
 .links-row a{border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink);background:#fbf9f2;font-weight:500}
 .links-row a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 @media(max-width:800px){.project-row.has-thumb{grid-template-columns:1fr}}
+section.block.alt{background:var(--paper-dim)}
+.note{font-size:.86rem;color:var(--text-soft);margin-top:22px}

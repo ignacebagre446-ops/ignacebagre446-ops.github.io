@@ -109,6 +109,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ignacebagre.me/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ignacebagre.me/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ignacebagre.me/fr/services.html"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ignacebagre.me/fr/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ignacebagre.me/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ignacebagre.me/fr/services.html"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ignacebagre.me/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ignacebagre.me/contact.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ignacebagre.me/fr/contact.html"/>
